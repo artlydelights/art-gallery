@@ -23,12 +23,18 @@
   main{max-width:720px;margin:0 auto;padding:16px 24px 80px}
   h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,2.6rem);margin-bottom:24px}
   main p{font-size:1.05rem}
-  main p+p,main .photos+p{margin-top:20px}
+  main p+p,main figure+p{margin-top:20px}
   .lead{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.4rem !important;line-height:1.55;color:var(--ink)}
   .aim{margin-top:40px !important;padding:28px 0;border-top:1px solid #ddd3c3;border-bottom:1px solid #ddd3c3;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem !important;line-height:1.55;text-align:center}
-  .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:40px 0}
-  .photos:empty{display:none}
-  .photos img{width:100%;height:auto;display:block;background:var(--paper);padding:10px;box-shadow:0 1px 2px rgba(60,45,30,.08),0 12px 32px -12px rgba(60,45,30,.25)}
+  main{max-width:960px}
+  main > p, main > h2, main > .back{max-width:680px;margin-left:auto;margin-right:auto}
+  main > .back{display:block;width:max-content}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:1.8rem;text-align:center;margin:64px 0 24px}
+  .photos{columns:3 240px;column-gap:24px}
+  figure{break-inside:avoid;margin:0 0 28px}
+  figure img{width:100%;height:auto;display:block;background:var(--paper);padding:8px;box-shadow:0 1px 2px rgba(60,45,30,.08),0 12px 32px -12px rgba(60,45,30,.25)}
+  figcaption{margin-top:10px;font-size:.85rem;color:var(--muted);line-height:1.5;text-align:center}
+  figure.wide{max-width:760px;margin:40px auto}
   .back{display:inline-block;margin-top:48px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px}
   footer{text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:0 24px 56px}
   @media (max-width:820px){header{padding:48px 20px 28px}main p{font-size:1rem}}
@@ -49,14 +55,34 @@
 
   <p>My work celebrates the natural world and in particular focuses on the relationship between humans and other species and the importance of biodiversity and conservation in a challenging and changing world. My textile piece &ldquo;Once there were Natterjacks&rdquo; won the Pensychnant Conservation Centre Open Exhibition 2025. The prize being an exhibition there in summer 2026 which was very well received.</p>
 
-  <!-- Photos for the About page go here -->
-  <div class="photos"></div>
+  <figure class="wide"><a href="images/about/photo-08.jpg" target="_blank" rel="noopener"><img src="images/about/photo-08.jpg" alt="Reconnect exhibition at Pensychnant"></a><figcaption>My ‘Reconnect’ exhibition at Pensychnant Conservation Centre 2026</figcaption></figure>
 
   <p>I have painted many murals in several hospitals and other social spaces, helping to bring joy and a sense of calm to otherwise sterile and stressful environments. I have also decorated numerous windows for organisations and businesses over the years. I was also part of a public art initiative whereby a large painting of mine is on display on the platform of a Manchester train station.</p>
 
   <p>I run weekly arts &amp; crafts sessions for adults with learning disabilities for Conwy Connect as well as several monthly creative groups including &lsquo;The Young Textile Group&rsquo;, the North Wales Society for the Blind and Re-engage, a charity combating social isolation, all within the Conwy area. I also run regular creative workshops for the Conwy Council Wellbeing team.</p>
 
   <p>I am married and have two grown up children. In my spare time I enjoy tending my wild garden, hiking and kayaking or simply walking along Colwyn Bay beach.</p>
+
+  <h3>Murals</h3>
+  <div class="photos">
+    <figure><a href="images/about/photo-01.jpg" target="_blank" rel="noopener"><img src="images/about/photo-01.jpg" alt="Mural" loading="lazy"></a></figure>
+    <figure><a href="images/about/photo-03.jpg" target="_blank" rel="noopener"><img src="images/about/photo-03.jpg" alt="Anaesthesia room, Royal Manchester Children’s Hospital" loading="lazy"></a><figcaption>Anaesthesia room, Royal Manchester Children’s Hospital</figcaption></figure>
+    <figure><a href="images/about/photo-13.jpg" target="_blank" rel="noopener"><img src="images/about/photo-13.jpg" alt="Royal Manchester Children’s Hospital" loading="lazy"></a><figcaption>Royal Manchester Children’s Hospital</figcaption></figure>
+    <figure><a href="images/about/photo-14.jpg" target="_blank" rel="noopener"><img src="images/about/photo-14.jpg" alt="Mural at Royal Manchester Children’s Hospital" loading="lazy"></a><figcaption>Mural at Royal Manchester Children’s Hospital</figcaption></figure>
+    <figure><a href="images/about/photo-15.jpg" target="_blank" rel="noopener"><img src="images/about/photo-15.jpg" alt="Mural" loading="lazy"></a></figure>
+  </div>
+
+  <h3>Community workshops</h3>
+  <div class="photos">
+    <figure><a href="images/about/photo-02.jpg" target="_blank" rel="noopener"><img src="images/about/photo-02.jpg" alt="Community collaborative textile art for Abergele Conservation Trust, to be displayed in Yr Hen Isgol" loading="lazy"></a><figcaption>Community collaborative textile art for Abergele Conservation Trust, to be displayed in Yr Hen Isgol</figcaption></figure>
+    <figure><a href="images/about/photo-04.jpg" target="_blank" rel="noopener"><img src="images/about/photo-04.jpg" alt="Ink block printing at Age UK" loading="lazy"></a><figcaption>Ink block printing at Age UK</figcaption></figure>
+    <figure><a href="images/about/photo-05.jpg" target="_blank" rel="noopener"><img src="images/about/photo-05.jpg" alt="Abergele Community Action creative wellbeing sessions" loading="lazy"></a><figcaption>Abergele Community Action creative wellbeing sessions</figcaption></figure>
+    <figure><a href="images/about/photo-06.jpg" target="_blank" rel="noopener"><img src="images/about/photo-06.jpg" alt="Experimenting with pastels – North Wales Society of the Blind" loading="lazy"></a><figcaption>Experimenting with pastels – North Wales Society of the Blind</figcaption></figure>
+    <figure><a href="images/about/photo-07.jpg" target="_blank" rel="noopener"><img src="images/about/photo-07.jpg" alt="Learning Chinese brush painting techniques at a Conwy Wellbeing session" loading="lazy"></a><figcaption>Learning Chinese brush painting techniques at a Conwy Wellbeing session</figcaption></figure>
+    <figure><a href="images/about/photo-10.jpg" target="_blank" rel="noopener"><img src="images/about/photo-10.jpg" alt="Learning appliqué at the Young Textile Group" loading="lazy"></a><figcaption>Learning appliqué at the Young Textile Group</figcaption></figure>
+    <figure><a href="images/about/photo-11.jpg" target="_blank" rel="noopener"><img src="images/about/photo-11.jpg" alt="Making clay mobiles at Ty Llewellyn, Llandudno" loading="lazy"></a><figcaption>Making clay mobiles at Ty Llewellyn, Llandudno</figcaption></figure>
+    <figure><a href="images/about/photo-12.jpg" target="_blank" rel="noopener"><img src="images/about/photo-12.jpg" alt="Marbling at Abergele Community Action" loading="lazy"></a><figcaption>Marbling at Abergele Community Action</figcaption></figure>
+  </div>
 
   <p class="aim">My aim is to encourage people to think about the other living things we share the world with, to learn something new about them and want to cherish them for future generations.</p>
 
