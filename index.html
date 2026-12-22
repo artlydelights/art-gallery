@@ -99,9 +99,14 @@
   .lb-cap .award{color:#d2a878;margin:0 0 8px;border-left:0;padding-left:0;text-align:center;font-size:.8rem}
   .lb-cap .more a{color:#d2a878}
   @media (max-width:820px){ .feature .text{margin-left:auto;margin-right:auto;text-align:left} .intro{font-size:1.15rem;margin-bottom:48px} }
+  .endnav{text-align:center;padding:8px 24px 64px}
+  .endnav p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.35rem;margin-bottom:18px}
+  .endnav .btn{display:inline-block;font-size:.85rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--paper);background:var(--accent);text-decoration:none;padding:14px 28px;border-radius:999px}
+  .endnav .btn:hover{background:var(--ink)}
+  .endnav .totop{display:block;margin-top:22px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none}
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <h1>Artly Delights</h1>
@@ -118,6 +123,12 @@
   <section class="feature" id="feature"></section>
   <section class="grid" id="grid"></section>
 </main>
+
+<section class="endnav">
+  <p>Want to know more about the artist?</p>
+  <a class="btn" href="about.html">About Lydia &rarr;</a>
+  <a class="totop" href="#top">Back to top &uarr;</a>
+</section>
 
 <footer>&copy; <span id="yr"></span> Lydia Fernández-Arias &middot; Artly Delights</footer>
 
