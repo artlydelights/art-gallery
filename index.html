@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artly Delights · Gallery</title>
-<meta name="description" content="Artly Delights — a gallery of textile and mixed-media artworks.">
+<title>Artly Delights · Art by Lydia Fernández-Arias</title>
+<meta name="description" content="Artly Delights: textile art and paintings by Lydia Fernández-Arias, an artist in Colwyn Bay, North Wales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -17,6 +17,7 @@
   body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
   header{max-width:1200px;margin:0 auto;padding:72px 24px 40px;text-align:center}
   header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:.02em;line-height:1.1}
+  header .by{margin-top:10px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--muted)}
   header .nav{margin-top:18px;display:flex;justify-content:center;gap:28px}
   header .nav a{color:var(--muted);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;padding-bottom:3px;border-bottom:1px solid transparent}
   header .nav a:hover,header .nav a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
@@ -95,6 +96,7 @@
 
 <header>
   <h1>Artly Delights</h1>
+  <p class="by">Art by <span style="white-space:nowrap">Lydia Fernández-Arias</span></p>
   <nav class="nav"><a href="./" aria-current="page">Gallery</a><a href="about.html">About</a></nav>
   <div class="rule"></div>
 </header>
@@ -108,13 +110,13 @@
   <section class="grid" id="grid"></section>
 </main>
 
-<footer>&copy; <span id="yr"></span> Artly Delights</footer>
+<footer>&copy; <span id="yr"></span> Lydia Fernández-Arias &middot; Artly Delights</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
   <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
   <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
   <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
-  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-stage" id="lbStage"></div>
   <div class="lb-cap"><h3 id="lbTitle"></h3><div class="desc" id="lbDesc"></div><p class="count" id="lbCount"></p></div>
 </div>
 
@@ -202,20 +204,23 @@ document.getElementById('grid').innerHTML = ART.slice(1).map((a, k) => `
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // Lightbox
-const lb = document.getElementById('lb'), img = document.getElementById('lbImg');
+const lb = document.getElementById('lb'), stage = document.getElementById('lbStage');
 let cur = 0;
 function show(i){
   cur = (i + ART.length) % ART.length;
   const a = ART[cur];
-  img.classList.remove('ready');
-  img.src = large(a); img.alt = a.title;
+  // Use a fresh image each time so the previous picture can never linger on screen
+  stage.replaceChildren();
+  const pic = new Image();
+  pic.alt = a.title;
+  pic.onload = () => { if (ART[cur] === a) { stage.replaceChildren(pic); requestAnimationFrame(() => pic.classList.add('ready')); } };
+  pic.src = large(a);
   document.getElementById('lbTitle').textContent = a.title;
   document.getElementById('lbDesc').innerHTML = award(a) + body(a) + more(a);
   document.getElementById('lbDesc').scrollTop = 0;
   document.getElementById('lbCount').textContent = `${cur + 1} / ${ART.length}`;
   [cur + 1, cur - 1].forEach(j => { const p = new Image(); p.src = large(ART[(j + ART.length) % ART.length]); });
 }
-img.onload = () => img.classList.add('ready');
 function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
 function close(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
 
@@ -226,7 +231,7 @@ document.addEventListener('click', e => {
 document.getElementById('lbClose').onclick = close;
 document.getElementById('lbPrev').onclick = () => show(cur - 1);
 document.getElementById('lbNext').onclick = () => show(cur + 1);
-document.getElementById('lbStage').onclick = e => { if (e.target.id === 'lbStage') close(); };
+stage.onclick = e => { if (e.target.id === 'lbStage') close(); };
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') close();

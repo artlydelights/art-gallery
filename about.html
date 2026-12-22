@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Artly Delights</title>
-<meta name="description" content="About Artly Delights: an artist and Arts Facilitator based in Colwyn Bay, North Wales.">
+<title>About Lydia Fernández-Arias · Artly Delights</title>
+<meta name="description" content="About Lydia Fernández-Arias: artist and Arts Facilitator based in Colwyn Bay, North Wales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -16,12 +16,13 @@
   header{max-width:1200px;margin:0 auto;padding:72px 24px 40px;text-align:center}
   header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:.02em;line-height:1.1}
   header h1 a{color:inherit;text-decoration:none}
+  .by{margin-top:10px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--muted)}
   .nav{margin-top:18px;display:flex;justify-content:center;gap:28px}
   .nav a{color:var(--muted);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;padding-bottom:3px;border-bottom:1px solid transparent}
   .nav a:hover,.nav a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
   .rule{width:56px;height:1px;background:var(--accent);margin:26px auto 0}
   main{max-width:720px;margin:0 auto;padding:16px 24px 80px}
-  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,2.6rem);margin-bottom:24px}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.2;margin-bottom:24px}
   main p{font-size:1.05rem}
   main p+p,main figure+p{margin-top:20px}
   .lead{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.4rem !important;line-height:1.55;color:var(--ink)}
@@ -44,12 +45,13 @@
 
 <header>
   <h1><a href="./">Artly Delights</a></h1>
+  <p class="by">Art by <span style="white-space:nowrap">Lydia Fernández-Arias</span></p>
   <nav class="nav"><a href="./">Gallery</a><a href="about.html" aria-current="page">About</a></nav>
   <div class="rule"></div>
 </header>
 
 <main>
-  <h2>About</h2>
+  <h2>About <span style="white-space:nowrap">Lydia Fernández-Arias</span></h2>
 
   <p class="lead">I am an artist and Arts Facilitator based in Colwyn Bay, North Wales.</p>
 
@@ -89,7 +91,7 @@
   <a class="back" href="./">&larr; Back to the gallery</a>
 </main>
 
-<footer>&copy; <span id="yr"></span> Artly Delights</footer>
+<footer>&copy; <span id="yr"></span> Lydia Fernández-Arias &middot; Artly Delights</footer>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
