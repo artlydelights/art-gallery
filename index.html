@@ -17,7 +17,10 @@
   body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
   header{max-width:1200px;margin:0 auto;padding:72px 24px 40px;text-align:center}
   header h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:.02em;line-height:1.1}
-  header p{margin-top:14px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+  header .nav{margin-top:18px;display:flex;justify-content:center;gap:28px}
+  header .nav a{color:var(--muted);text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;padding-bottom:3px;border-bottom:1px solid transparent}
+  header .nav a:hover,header .nav a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+  p{text-wrap:pretty}
   .rule{width:56px;height:1px;background:var(--accent);margin:26px auto 0}
 
   main{max-width:1200px;margin:0 auto;padding:0 24px 96px}
@@ -74,7 +77,7 @@
   .intro .eyebrow{font-family:'Jost',sans-serif;font-style:normal;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
   .text p+p{margin-top:10px}
   .text,.lb-cap .desc{font-size:.95rem}
-  .award{margin-top:14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);line-height:1.5}
+  .award{margin-top:16px;font-size:.9rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);line-height:1.45;padding-left:14px;border-left:3px solid var(--accent)}
   .feature .text{margin-top:16px;color:var(--muted);max-width:46ch}
   .more{margin-top:12px;font-size:.85rem}
   .more a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
@@ -83,7 +86,7 @@
   .read{margin-top:8px;background:none;border:0;font-family:inherit;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);cursor:pointer;border-bottom:1px solid var(--accent);padding-bottom:2px}
   .lb-cap .desc{max-height:24vh;overflow:auto;text-align:left}
   .lb-cap .desc p+p{margin-top:8px}
-  .lb-cap .award{color:#d2a878;margin:0 0 8px;text-align:center}
+  .lb-cap .award{color:#d2a878;margin:0 0 8px;border-left:0;padding-left:0;text-align:center;font-size:.8rem}
   .lb-cap .more a{color:#d2a878}
   @media (max-width:820px){ .feature .text{margin-left:auto;margin-right:auto;text-align:left} .intro{font-size:1.15rem;margin-bottom:48px} }
 </style>
@@ -92,14 +95,12 @@
 
 <header>
   <h1>Artly Delights</h1>
-  <p>Original textile art</p>
+  <nav class="nav"><a href="./" aria-current="page">Gallery</a><a href="about.html">About</a></nav>
   <div class="rule"></div>
 </header>
 
 <section class="intro">
-  <p class="eyebrow">Reconnect</p>
-  <p>Every single living thing, from the enormous 190 ton Blue Whale to the microscopic zooplankton it feeds on, is an integral part of a complex tapestry enveloping the planet. When one creature passes to extinction one more thread is removed from the design.</p>
-  <p>We are nature. If we lose parts of our greater selves &ndash; the wildflowers, insects, birds and mammals &ndash; we lose those connections forever and the opportunity to feel the wonder and awe they stir within us.</p>
+  <p>Every single living thing, from the enormous 190 ton Blue Whale to the microscopic zooplankton it feeds on, is an integral part of a complex tapestry enveloping the planet. When one creature passes to extinction one more thread is removed from the design. We are nature. If we lose parts of our greater selves &ndash; the wildflowers, insects, birds and mammals &ndash; we lose those connections forever and the opportunity to feel the wonder and awe they stir within us.</p>
 </section>
 
 <main>
@@ -159,6 +160,12 @@ const ART = [
   { file: "summer-evening-llanddwyn", title: "Summer Evening, Llanddwyn", text: [] },
   { file: "golden-hour-llanddwyn", title: "Golden Hour, Llanddwyn", text: [] },
   { file: "lighthouse-and-sailboat", title: "Trwyn Du Lighthouse, Penmon Point", text: [] },
+  { file: "hopes-and-dreams", title: "Hopes and Dreams",
+    text: ["A mother’s hope for her child; for health, for happiness, for security."] },
+  { file: "coffee-ceremony", title: "Coffee Ceremony",
+    text: ["Coffee ceremonies are an integral part of daily life in Eritrea, an important way for families and friends to relax together.",
+           "Book illustration for ‘Secret Dishes from around the world’."] },
+  { file: "together", title: "Together", text: [] },
 ];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -177,7 +184,6 @@ document.getElementById('feature').innerHTML = `
     <h2>${esc(f.title)}</h2>
     ${award(f)}
     <div class="text">${body(f)}${more(f)}</div>
-    <button class="view" data-i="0">View full size</button>
   </div>`;
 
 // Grid
