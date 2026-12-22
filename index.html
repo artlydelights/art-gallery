@@ -56,7 +56,10 @@
   .lb-cap{text-align:center;padding:10px 24px 26px}
   .lb-cap h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:1.6rem}
   .lb-cap .desc{color:#bfb3a2;max-width:60ch;margin:6px auto 0;font-size:.95rem}
-  .lb-cap .count{margin-top:6px;font-size:.72rem;letter-spacing:.2em;color:#8f8474}
+  .lb-cap .count{font-size:.72rem;letter-spacing:.2em;color:#8f8474;min-width:5em}
+  .lb-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px}
+  .lb .lb-step{position:static;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#efe7da;opacity:.9;border:1px solid rgba(239,231,218,.35);border-radius:999px;padding:9px 16px;line-height:1}
+  .lb .lb-step:hover{opacity:1;border-color:#d2a878;color:#d2a878}
   .lb button{position:absolute;background:none;border:0;color:#efe7da;cursor:pointer;font-family:'Jost',sans-serif;font-weight:300;opacity:.75;transition:opacity .2s}
   .lb button:hover{opacity:1}
   .lb-close{top:14px;right:20px;font-size:2.2rem;line-height:1}
@@ -117,7 +120,7 @@
   <button class="lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
   <button class="lb-next" id="lbNext" aria-label="Next">&#8250;</button>
   <div class="lb-stage" id="lbStage"></div>
-  <div class="lb-cap"><h3 id="lbTitle"></h3><div class="desc" id="lbDesc"></div><p class="count" id="lbCount"></p></div>
+  <div class="lb-cap"><h3 id="lbTitle"></h3><div class="desc" id="lbDesc"></div><div class="lb-nav"><button class="lb-step" id="lbBack" aria-label="Previous picture">&#8249; Previous</button><span class="count" id="lbCount"></span><button class="lb-step" id="lbFwd" aria-label="Next picture">Next &#8250;</button></div></div>
 </div>
 
 <script>
@@ -231,6 +234,8 @@ document.addEventListener('click', e => {
 document.getElementById('lbClose').onclick = close;
 document.getElementById('lbPrev').onclick = () => show(cur - 1);
 document.getElementById('lbNext').onclick = () => show(cur + 1);
+document.getElementById('lbBack').onclick = () => show(cur - 1);
+document.getElementById('lbFwd').onclick = () => show(cur + 1);
 stage.onclick = e => { if (e.target.id === 'lbStage') close(); };
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
